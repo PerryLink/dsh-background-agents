@@ -21,7 +21,7 @@
 
 > 🪦 **सेवानिवृत्त — 2026-11-18 से संगतता अद्यतन बंद।** यह क्षमता अब **आधिकारिक हार्नेस स्वयं लागू करता है**: DeepSeek Harness में **नेटिव continuable subagents** — `dsh-v0.2.2-rc.4`（2026-11-18）；`subagent` के साथ `backgroundMode: continuable`, तथा `send_message` / `interrupt_agent` / `list_agents` / `job_*` — `dsh-base` में माउंट हैं, किसी प्लगइन की ज़रूरत नहीं। टीम-रूम वाला हिस्सा [`dsh-team-rooms`](https://github.com/PerryLink/dsh-team-rooms) में अलग किया गया था, जो उसी कारण सेवानिवृत्त है (नेटिव Agent Teams)। 👉 **कृपया नेटिव continuable subagents का उपयोग करें।** यह रिपॉज़िटरी संदर्भ हेतु सार्वजनिक है, पर अब होस्ट परिवर्तनों के अनुरूप अद्यतन नहीं होगी।
 
-[English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README.md) · [简体中文](README.zh.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 </div>
 

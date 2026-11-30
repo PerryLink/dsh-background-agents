@@ -21,7 +21,7 @@
 
 > 🪦 **已退役 —— 自 2026-11-18 起停止兼容性更新。** 该能力**官方宿主已自行实现**：DeepSeek Harness 自带**原生可续子代理**——`dsh-v0.2.2-rc.4`（2026-11-18）；`subagent` 配 `backgroundMode: continuable`，外加 `send_message` / `interrupt_agent` / `list_agents` / `job_*`——均挂载在 `dsh-base` 内，无需任何插件。房间（team room）那一半已抽取为 [`dsh-team-rooms`](https://github.com/PerryLink/dsh-team-rooms)，它同样因「官方 Agent Teams 已实现」而退役。👉 **请改用官方原生可续子代理。** 本仓保留公开以供查阅，但不再跟随宿主变化做兼容性更新。
 
-[English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README.md) · [简体中文](README.zh.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 </div>
 

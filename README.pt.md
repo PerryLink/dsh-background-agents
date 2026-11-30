@@ -21,7 +21,7 @@
 
 > 🪦 **APOSENTADO — atualizações de compatibilidade interrompidas desde 2026-11-18.** Esta capacidade agora é **implementada pelo próprio harness oficial**: o DeepSeek Harness inclui **subagentes continuáveis nativos** — `dsh-v0.2.2-rc.4`（2026-11-18）；`subagent` com `backgroundMode: continuable`, além de `send_message` / `interrupt_agent` / `list_agents` / `job_*` — montados dentro do `dsh-base`, sem precisar de plugin. A metade de salas de equipe foi extraída para [`dsh-team-rooms`](https://github.com/PerryLink/dsh-team-rooms), também aposentado pelo mesmo motivo (Agent Teams nativo). 👉 **Use os subagentes continuáveis nativos.** Este repositório permanece público como referência, mas não acompanhará mais as mudanças do host.
 
-[English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README.md) · [简体中文](README.zh.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 </div>
 
