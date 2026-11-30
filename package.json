@@ -24,7 +24,8 @@
       "default": "./lib/client.js"
     },
     "./cordis.patch.yml": "./cordis.patch.yml",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
     "lib/index.js",
@@ -46,7 +47,8 @@
     "docs/assets/dsh-background-agents-demo.gif",
     "docs/assets/dsh-background-agents-hero.png",
     "CONTRIBUTING.md",
-    "docs/assets/dsh-background-agents-flow.svg"
+    "docs/assets/dsh-background-agents-flow.svg",
+    "locale/*.json"
   ],
   "dsh-plugin-doctor": {
     "crossPlugin": {
@@ -255,5 +257,9 @@
     "type": "individual",
     "url": "https://github.com/sponsors/PerryLink"
   },
-  "icon": "icon.svg"
+  "icon": "icon.svg",
+  "author": {
+    "name": "PerryLink",
+    "url": "https://github.com/PerryLink"
+  }
 }
