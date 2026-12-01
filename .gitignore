@@ -4,3 +4,4 @@ dev/
 .DS_Store
 coverage/
 *.tgz
+.tmp/
