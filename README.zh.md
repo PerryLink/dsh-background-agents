@@ -1,7 +1,6 @@
 <div align="center">
 
 # 👥 dsh-background-agents
-- **1024 商店渠道**：先 `npm i -g dsh1024`，再 `dsh1024 plugin --profile web add dsh-background-agents`（计入 [deepseek1024.com](https://deepseek1024.com) 安装排行）。
 
 **为 DeepSeek Harness 提供可交互的长会话后台代理，以及持久化的多代理团队房间 —— 启动一个持久的子代理，它一边持续工作，你一边继续对话。**
 
@@ -19,7 +18,7 @@
 [![npm downloads](https://img.shields.io/npm/dm/dsh-background-agents)](https://www.npmjs.com/package/dsh-background-agents)
 [![dshfind](https://dshfind.com/api/badge/PerryLink/dsh-background-agents?metric=downloads&lang=zh)](https://dshfind.com/zh/plugins/PerryLink/dsh-background-agents?ref=badge)
 
-> 🪦 **已退役 —— 自 2026-11-18 起停止兼容性更新。** 该能力**官方宿主已自行实现**：DeepSeek Harness 自带**原生可续子代理**——`dsh-v0.2.2-rc.4`（2026-11-18）；`subagent` 配 `backgroundMode: continuable`，外加 `send_message` / `interrupt_agent` / `list_agents` / `job_*`——均挂载在 `dsh-base` 内，无需任何插件。房间（team room）那一半已抽取为 [`dsh-team-rooms`](https://github.com/PerryLink/dsh-team-rooms)，它同样因「官方 Agent Teams 已实现」而退役。👉 **请改用官方原生可续子代理。** 本仓保留公开以供查阅，但不再跟随宿主变化做兼容性更新。
+> 🪦 **已退役 —— 自 2026-11-18 起停止兼容性更新。** 该能力**官方宿主已自行实现**：DeepSeek Harness 自带**原生可续子代理**——`dsh-v0.2.2-rc.4`（2026-11-18）；`subagent` 的可续激活（continuable），外加 `send_message` / `interrupt_agent` / `list_agents`——均挂载在 `dsh-base` 内，无需任何插件。房间（team room）那一半已抽取为 [`dsh-team-rooms`](https://github.com/PerryLink/dsh-team-rooms)，它同样因「官方 Agent Teams 已实现」而退役。👉 **请改用官方原生可续子代理。** 本仓保留公开以供查阅，但不再跟随宿主变化做兼容性更新。
 
 [English](README.md) · [简体中文](README.zh.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -61,36 +60,9 @@
 3. **仪表盘投影 + Web 面板** —— `backgroundAgents` 会话投影把父日志折叠成行；侧栏面板显示实时状态、跳转、消息、停止与结果预览。一切都从持久日志重建 —— 无需独立数据库。
 4. **团队房间（v0.5.0+）** —— `/room` 命令族加上八个 `room_*` 工具构建持久化的多代理房间：成员（各自是一个独立会话）、消息总线（定向/广播）、共享任务板与共享时间线 —— 存储在 `team_rooms` 存储域（SQLite 或 JSONL），并在 DSH 重启后恢复。跨成员的任务交接通过官方审批接缝进行路由。
 
-## 快速开始
+## 已退役
 
-```sh
-# 1. 将 bundle 安装到你的 profile
-dsh plugin --profile web add "github:PerryLink/dsh-background-agents#main"
-
-# 或从 npm 安装（已发布版本）
-dsh plugin --profile web add dsh-background-agents
-
-# 2. 重启并验证该行
-dsh --profile web --dump-config | grep -A4 'id: background-agents'
-```
-
-bundle 补丁携带插件行；`provider` 为必填。该仓库提交了它的构建产物（`lib/`），因此 git 安装无需构建步骤。该插件需要子代理脊柱已挂载（任何基于 `@deepseek-ai/dsh-base` 构建的 profile 都具备）。团队房间在存储域被组合的地方挂载（`@deepseek-ai/dsh-storage-domain`）；五个 `bg_*` 工具没有它也能工作。
-
-然后，在任意会话中，直接让模型去做 —— 或者直接调用这些工具：
-
-```
-background_agent "watch the repo for test failures and keep me posted" (label: test-watch)
-bg_list
-bg_message <agentId> "also check the snapshot tests now"
-bg_stop <agentId>
-```
-
-## 安装与卸载
-
-- **git 渠道**（最新 `main`）：`dsh plugin --profile web add "github:PerryLink/dsh-background-agents#main"` —— 已提交 `lib/`，无需 `prepare` 或 `allowBuilds` 步骤。
-- **npm 渠道**（已发布版本）：`dsh plugin --profile web add dsh-background-agents`。
-- **tarball 渠道**：在本仓库执行 `pnpm pack`，然后 `dsh plugin --profile web add ./dsh-background-agents-<version>.tgz`。
-- **卸载**：`dsh plugin --profile web remove dsh-background-agents`（或从 profile 补丁中删除该行）。
+本仓库已退役，仅作参考。**请勿安装**；请改用官方原生可续子代理（`subagent` 的可续激活 + `send_message` / `interrupt_agent` / `list_agents`）。
 
 ## 配置
 
@@ -164,7 +136,7 @@ harness 核心自带它自己的子代理工具（`subagent`、`send_message`、
 
 | 内置工具 | 本插件 | 差异 |
 |---|---|---|
-| `subagent` (`backgroundMode: 'continuable'`) | `background_agent` | 相同的 `startContinuable` 接缝；本插件额外提供每个子代理的 tool_filter/persona/max_depth 校验以及每会话上限 |
+| `subagent` (continuable activation) | `background_agent` | 相同的 `startContinuable` 接缝；本插件额外提供每个子代理的 tool_filter/persona/max_depth 校验以及每会话上限 |
 | `send_message` | `bg_message` | 相同的投递语义；`bg_message` 面向本会话的后台代理，并维护投影事实 |
 | `interrupt_agent` | `bg_stop` | 相同的中断语义；`bg_stop` 还会记录一条结构化的停止事实 |
 | 子端 `report` 工具 | autoReport | 内置工具由子模型自己调用；本插件在**每个子代理轮次之后自动**注入节流的进度 |
