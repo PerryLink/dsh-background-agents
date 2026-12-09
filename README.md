@@ -1,12 +1,11 @@
 <div align="center">
 
 # 👥 dsh-background-agents
-- **1024 store channel**: `npm i -g dsh1024` once, then `dsh1024 plugin --profile web add dsh-background-agents` (counts toward the [deepseek1024.com](https://deepseek1024.com) install ranking).
 [![Gitee](https://img.shields.io/badge/Gitee-mirror-c71d23?logo=gitee)](https://gitee.com/perrylink/dsh-background-agents)
 [![dshfind](https://dshfind.com/api/badge/PerryLink/dsh-background-agents?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-background-agents?ref=badge)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/PerryLink/dsh-background-agents/badge)](https://api.securityscorecards.dev/projects/github.com/PerryLink/dsh-background-agents)
 
-> 🪦 **RETIRED — compatibility updates stopped as of 2026-11-18.** This capability is now **implemented by the official harness itself**: DeepSeek Harness ships **native continuable subagents** — `dsh-v0.2.2-rc.4`（2026-11-18）；`subagent` with `backgroundMode: continuable`, plus `send_message` / `interrupt_agent` / `list_agents` / `job_*` — mounted inside `dsh-base`, so no plugin is needed. The team-room half was extracted to [`dsh-team-rooms`](https://github.com/PerryLink/dsh-team-rooms), itself retired for the same reason (native Agent Teams). 👉 **Use the native continuable subagents instead.** This repository stays public for reference, but it will not track further host changes.
+> 🪦 **RETIRED — compatibility updates stopped as of 2026-11-18.** This capability is now **implemented by the official harness itself**: DeepSeek Harness ships **native continuable subagents** — `dsh-v0.2.2-rc.4`（2026-11-18）；the `subagent` tool's continuable activation, plus `send_message` / `interrupt_agent` / `list_agents` — mounted inside `dsh-base`, so no plugin is needed. The team-room half was extracted to [`dsh-team-rooms`](https://github.com/PerryLink/dsh-team-rooms), itself retired for the same reason (native Agent Teams). 👉 **Use the native continuable subagents instead.** This repository stays public for reference, but it will not track further host changes.
 
 **Interactive long-session background agents plus persistent multi-agent team rooms for DeepSeek Harness — start a durable child agent that keeps working while you keep talking.**
 
@@ -63,36 +62,9 @@ Host `0.1.2-alpha.2` and later fails closed on the session event vocabulary, so 
 3. **Dashboard projection + Web panel** — the `backgroundAgents` session projection folds the parent log into rows; a sidebar panel shows live status, jump, message, stop, and result peek. Everything reconstructs from the durable log — no separate database.
 4. **Team rooms (v0.5.0+)** — the `/room` command family plus eight `room_*` tools build persistent multi-agent rooms: members (each an independent session), a message bus (directed/broadcast), a shared task board, and a shared timeline — stored in the `team_rooms` storage domain (SQLite or JSONL) and recovered across DSH restarts. Cross-member task handoffs route through the official approval seam.
 
-## Quick start
+## Retired
 
-```sh
-# 1. install the bundle into your profile
-dsh plugin --profile web add "github:PerryLink/dsh-background-agents#main"
-
-# or from npm (published releases)
-dsh plugin --profile web add dsh-background-agents
-
-# 2. restart and verify the row
-dsh --profile web --dump-config | grep -A4 'id: background-agents'
-```
-
-The bundle patch carries the plugin row; `provider` is required. The repo commits its build output (`lib/`), so git installs need no build step. The plugin needs the subagent spine already mounted (any profile built on `@deepseek-ai/dsh-base` has it). Team rooms mount wherever the storage domain is composed (`@deepseek-ai/dsh-storage-domain`); the five `bg_*` tools work without it.
-
-Then, in any session, just ask the model — or call the tools directly:
-
-```
-background_agent "watch the repo for test failures and keep me posted" (label: test-watch)
-bg_list
-bg_message <agentId> "also check the snapshot tests now"
-bg_stop <agentId>
-```
-
-## Install & uninstall
-
-- **git channel** (latest `main`): `dsh plugin --profile web add "github:PerryLink/dsh-background-agents#main"` — committed `lib/`, no `prepare` or `allowBuilds` step.
-- **npm channel** (published releases): `dsh plugin --profile web add dsh-background-agents`.
-- **tarball channel**: `pnpm pack` in this repo, then `dsh plugin --profile web add ./dsh-background-agents-<version>.tgz`.
-- **uninstall**: `dsh plugin --profile web remove dsh-background-agents` (or remove the row from the profile patch).
+This repository is retired and kept for reference. **Do not install it**; use the native continuable subagents (`subagent` with continuable activation + `send_message` / `interrupt_agent` / `list_agents`) instead.
 
 ## Configuration
 
@@ -166,7 +138,7 @@ The harness core ships its own subagent tools (`subagent`, `send_message`, `inte
 
 | Built-in tool | This plugin | Difference |
 |---|---|---|
-| `subagent` (`backgroundMode: 'continuable'`) | `background_agent` | Same `startContinuable` seam; this plugin adds per-child tool_filter/persona/max_depth validation and the per-session cap |
+| `subagent` (continuable activation) | `background_agent` | Same `startContinuable` seam; this plugin adds per-child tool_filter/persona/max_depth validation and the per-session cap |
 | `send_message` | `bg_message` | Same delivery semantics; `bg_message` addresses this conversation's background agents and maintains the projection facts |
 | `interrupt_agent` | `bg_stop` | Same interrupt semantics; `bg_stop` also records a structured stop fact |
 | child-side `report` tool | autoReport | The built-in is called by the child model itself; this plugin injects throttled progress after **every child turn automatically** |
